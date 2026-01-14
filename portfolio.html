@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfólio | Games & Cultura Pop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07080f;
+      --card: #101225;
+      --text: #f4f6ff;
+      --muted: #9aa3ff;
+      --accent: #7b6cff;   /* roxo gamer */
+      --accent-2: #ff3cac; /* rosa pop */
+      --accent-3: #00f5d4; /* neon */
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top, #14174a, #07080f);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      min-height: 100vh;
+      padding: 80px 20px;
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 48px;
+    }
+    @media (max-width: 900px) {
+      header { grid-template-columns: 1fr; }
+    }
+    .badge {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+      color: #000;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      width: fit-content;
+      font-size: 0.8rem;
+      margin-bottom: 18px;
+    }
+    header h1 {
+      font-size: clamp(2.8rem, 6vw, 4.2rem);
+      font-weight: 900;
+      line-height: 1.05;
+    }
+    header h1 span {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent-3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    header p {
+      color: #d6dbff;
+      max-width: 720px;
+      font-size: 1.1rem;
+      margin-top: 22px;
+    }
+    nav {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 34px;
+    }
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(6px);
+      transition: all .25s ease;
+    }
+    nav a:hover {
+      transform: translateY(-4px) scale(1.05);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #000;
+    }
+    .photo-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .photo {
+      width: 280px;
+      height: 380px;
+      border-radius: 32px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3));
+      padding: 4px;
+      box-shadow: 0 0 40px rgba(123,108,255,0.4);
+    }
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 28px;
+    }
+    section {
+      max-width: 1200px;
+      margin: auto;
+      padding: 90px 20px;
+      display: grid;
+      gap: 42px;
+    }
+    section h2 {
+      font-size: 2.4rem;
+      font-weight: 900;
+    }
+    .highlight {
+      font-size: 1.35rem;
+      font-weight: 700;
+      max-width: 900px;
+      color: #eef0ff;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      border-radius: 26px;
+      padding: 30px;
+      display: grid;
+      gap: 14px;
+      transition: all .3s ease;
+      border: 1px solid rgba(255,255,255,0.08);
+      position: relative;
+      overflow: hidden;
+    }
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.12), transparent);
+      opacity: 0;
+      transition: opacity .3s ease;
+    }
+    .card:hover::after { opacity: 1; }
+    .card:hover {
+      transform: translateY(-10px) scale(1.02);
+      border-color: var(--accent-2);
+    }
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 900;
+      letter-spacing: .06em;
+      color: var(--accent-3);
+    }
+    .card span { color: var(--muted); font-size: 0.9rem; }
+    .card a {
+      margin-top: 12px;
+      width: fit-content;
+      color: #000;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent-3));
+      padding: 12px 18px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 800;
+    }
+    .preview {
+      margin-top: 16px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.12);
+      height: 200px;
+    }
+    .preview iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    footer {
+      text-align: center;
+      padding: 60px 20px;
+      color: #aab0ff;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+<header id="inicio">
+  <div>
+    <div class="badge">GAMES • CULTURA POP • JORNALISMO DIGITAL</div>
+    <h1>Eu sou <span>Julia Gabriela</span></h1>
+    <p>Jornalista em formação especializada em <strong>games, esports e cultura pop</strong>, com experiência em produção de matérias, coberturas, conteúdos para redes sociais e jornalismo multiplataforma.</p>
+    <nav>
+      <a href="#materias">🎮 Matérias</a>
+      <a href="#releases">📄 Releases</a>
+      <a href="#videos">🎥 Vídeos</a>
+      <a href="#tv">📺 TV</a>
+      <a href="#contato">✨ Contato</a>
+    </nav>
+  </div>
+
+  <div class="photo-wrapper">
+    <div class="photo">
+      <img src="sua-foto.jpg" alt="Foto de perfil">
+    </div>
+  </div>
+</header>
+
+<section id="materias">
+  <h2>🎮 Matérias | Games & Cultura Pop</h2>
+  <p class="highlight">Cobertura de lançamentos, esports, eventos, tendências da cultura pop e indústria dos games.</p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="tag">PORTAL GAMER</div>
+      <h3>Nome do site (ex: GeekPop News)</h3>
+      <span>Editorias: Games • Cultura Pop • Esports</span>
+      <p>Portal onde publico matérias, análises e notícias do universo gamer.</p>
+      <a href="https://siteexemplo.com" target="_blank">Visitar portal</a>
+      <div class="preview">
+        <iframe src="https://siteexemplo.com"></iframe>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="tag">MATÉRIA</div>
+      <h3>Título da matéria</h3>
+      <span>Veículo • Ano</span>
+      <p>Resumo da pauta, contexto e abordagem jornalística.</p>
+      <a href="#">Ler matéria</a>
+    </div>
+  </div>
+</section>
+
+<section id="releases">
+  <h2>📄 Releases & Assessoria Institucional</h2>
+  <p class="highlight">Produção de releases institucionais, textos oficiais e materiais de apoio à comunicação organizacional.</p>
+  <div class="grid">
+    <div class="card">
+      <div class="tag">INSTITUCIONAL</div>
+      <h3>Título do release</h3>
+      <span>Instituição • Ano</span>
+      <p>Texto institucional voltado à divulgação de ações, eventos, comunicados oficiais ou projetos.</p>
+      <a href="#">Ver release</a>
+    </div>
+  </div>
+</section>
+
+<section id="videos">
+  <h2>🎥 Vídeos | Conteúdo Cultural & Institucional</h2>
+  <p class="highlight">Produção de vídeos informativos e institucionais, com foco em cultura, projetos sociais e comunicação pública.</p>
+  <div class="grid">
+    <div class="card">
+      <div class="tag">VÍDEO INSTITUCIONAL</div>
+      <h3>Título do vídeo</h3>
+      <span>Roteiro • Apresentação • Produção</span>
+      <p>Descrição do conteúdo, público-alvo e objetivo comunicacional.</p>
+      <a href="#">Assistir</a>
+    </div>
+  </div>
+</section>
+
+<section id="tv">
+  <h2>📺 Reportagens de TV</h2>
+  <p class="highlight">Experiência em telejornalismo e produção de reportagens com foco cultural.</p>
+  <div class="grid">
+    <div class="card">
+      <div class="tag">TELEJORNALISMO</div>
+      <h3>Título da reportagem</h3>
+      <span>Emissora • Programa • Ano</span>
+      <p>Resumo da pauta e função desempenhada.</p>
+      <a href="#">Ver reportagem</a>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <h2>✨ Vamos criar algo juntos?</h2>
+  <div class="card">
+    <p><strong>Email:</strong> seuemail@email.com</p>
+    <p><strong>LinkedIn:</strong> linkedin.com/in/seunome</p>
+    <p><strong>Portfólio:</strong> atualizado constantemente</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 • Portfólio Jornalístico • Games & Cultura Pop</p>
+</footer>
+
+</body>
+</html>
